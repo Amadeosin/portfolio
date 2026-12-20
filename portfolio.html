@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集｜AI 應用系統開發</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== 顏色：只要改這裡，整頁的強調色就會一起變 ===== */
+  :root {
+    --accent: #2563eb;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --body: #334155;
+    --line: #e2e8f0;
+    --soft: #f6f7f9;
+    --slot: #e9edf3;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef1f5; color: var(--ink); font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 72px 80px; background: #fff; display: flex; flex-direction: column; gap: 56px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h2 { font-size: 26px; line-height: 36px; }
+  section { display: flex; flex-direction: column; gap: 20px; }
+
+  /* 標題區 */
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .12em; color: var(--accent); }
+  h1 { font-size: 48px; line-height: 60px; }
+  .subtitle { font-size: 20px; line-height: 32px; color: #475569; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 15px; }
+  .meta span { color: var(--muted); margin-right: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 6px 12px; border-radius: 999px; background: #eff4ff; color: #1d4ed8; font-size: 14px; font-weight: 500; }
+  .tag.strong { background: #1d4ed8; color: #fff; font-weight: 600; }
+
+  /* 問題與系統 */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .box { padding: 28px; border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 10px; }
+  .box h2 { font-size: 15px; line-height: 22px; color: var(--muted); }
+  .box p { font-size: 18px; line-height: 30px; }
+
+  /* 地端部署重點區塊 */
+  .onprem { padding: 32px; border-radius: 20px; background: #eff4ff; border: 1px solid #bfd3fe; }
+  .onprem .label { font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #1d4ed8; }
+  .onprem .three .item { padding: 20px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .onprem h3 { font-size: 17px; line-height: 26px; }
+  .onprem p { font-size: 15px; line-height: 25px; color: var(--body); }
+
+  /* 三層架構 */
+  .lead { font-size: 16px; line-height: 28px; color: var(--body); }
+  .layers { display: flex; flex-direction: column; gap: 4px; }
+  .layer { padding: 20px 24px; border-radius: 16px; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 14px; }
+  .layer.core { border: 2px solid var(--accent); background: #eff4ff; }
+  .layer.base { border: none; background: #0f172a; color: #fff; }
+  .layer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; font-size: 16px; }
+  .layer-head span { font-size: 14px; color: var(--muted); }
+  .layer.core .layer-head span { color: var(--body); }
+  .layer.base .layer-head span { color: #cbd5e1; }
+  .layer-head .badge { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+  .lgrid { display: grid; gap: 12px; }
+  .lgrid.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lgrid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lbox { padding: 14px 16px; border-radius: 12px; background: var(--soft); font-size: 15px; line-height: 24px; text-align: center; display: flex; flex-direction: column; }
+  .layer.core .lbox { background: #fff; }
+  .layer.base .lbox { background: #1e293b; color: #f1f5f9; }
+  .down { text-align: center; color: #94a3b8; font-size: 22px; line-height: 18px; }
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .path { padding: 24px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .path h3 { font-size: 19px; line-height: 28px; }
+  .path .sub { font-size: 14px; line-height: 22px; color: var(--muted); }
+  .pstep { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--soft); font-size: 15px; line-height: 24px; }
+  .pstep .n { flex: none; width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .box.why h3 { font-size: 17px; line-height: 26px; color: var(--ink); }
+  .box.why p { font-size: 15px; line-height: 26px; color: var(--body); }
+
+  /* 架構圖 */
+  .modules { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 12px; background: var(--soft); font-size: 15px; }
+  .modules b { color: #475569; }
+  .modules .chip { padding: 4px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+  .modules .note { margin-left: auto; font-weight: 600; color: #1d4ed8; }
+
+  /* 應用卡片 */
+  .app { display: flex; gap: 40px; padding: 32px; border-radius: 20px; border: 1px solid var(--line); align-items: flex-start; }
+  .app-text { flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px; }
+  .app-no { font-size: 14px; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
+  .app h3 { font-size: 24px; line-height: 34px; }
+  .app p { font-size: 16px; line-height: 28px; color: var(--body); }
+  .app ul { padding-left: 20px; font-size: 15px; line-height: 26px; color: var(--body); }
+  .app .small-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .app .small-tags span { padding: 4px 10px; border-radius: 8px; background: #f1f5f9; color: var(--body); font-size: 13px; font-weight: 500; }
+  .app-pics { flex: 1 1 0; min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 32px; }  /* 一排一張；想改回一排兩張就把 1fr 改成 repeat(2, minmax(0, 1fr)) */
+  /* 多功能頁的應用：文字在上、截圖在下，截圖比較大 */
+  .app.stack { flex-direction: column; gap: 28px; align-items: stretch; }
+  .app.stack .app-text { flex: none; max-width: 720px; }
+  .app.stack .app-pics { flex: none; width: 100%; }
+  .grid3 { display: grid; grid-template-columns: 1fr; gap: 32px; }  /* 一排一張 */
+
+  /* 影像生成：每組「操作頁面＋生成結果」並排 */
+  .pair-list { display: flex; flex-direction: column; gap: 32px; }
+  .pair-group { display: flex; flex-direction: column; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .pair-group h4 { margin: 0; font-size: 19px; line-height: 28px; }
+  .pair-group p { font-size: 15px; line-height: 26px; color: var(--body); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+
+  /* 截圖：圖片還沒放進 images 資料夾時，會顯示灰色框和文字 */
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .shot { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; background: var(--slot); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  /* 放了圖片之後：框的高度跟著圖片自動調整，整張圖完整顯示，不會被裁切 */
+  .shot:has(img) { aspect-ratio: auto; display: block; background: none; border: 1px solid var(--line); }
+  .shot:has(img) .ph { display: none; }
+  figcaption { font-size: 14px; line-height: 22px; color: #475569; }
+  .footnote { font-size: 13px; line-height: 20px; color: var(--muted); }
+
+  /* 我負責的部分 */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { padding: 28px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+  .card .num { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .card h3 { font-size: 19px; line-height: 28px; }
+  .card p { font-size: 15px; line-height: 26px; color: var(--body); }
+
+  /* 成果 */
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .stat { padding: 24px; border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 6px; }
+  .stat b { font-size: 36px; line-height: 44px; }
+  .stat span { font-size: 15px; line-height: 22px; color: #475569; }
+  .closing { font-size: 16px; line-height: 28px; color: var(--body); }
+
+  /* 手機或窄螢幕 */
+  @media (max-width: 900px) {
+    .page { padding: 40px 24px; }
+    .two, .three, .four, .paths, .lgrid.g2, .lgrid.g4 { grid-template-columns: 1fr; }
+    .app { flex-direction: column; }
+    .app-text { flex-basis: auto; }
+    .pair { grid-template-columns: 1fr; }
+      }
+
+  /* 列印或存成 PDF（瀏覽器按 Ctrl+P） */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { padding: 0; max-width: none; }
+    .card, .stat, .box, figure, .pair-group, .layers, .path { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ===================== 標題區 ===================== -->
+  <header style="display:flex; flex-direction:column; gap:20px">
+    <div class="eyebrow">PROJECT 01</div>
+    <h1>AI 應用系統開發</h1>
+    <p class="subtitle">AI 增能培訓計畫｜以開源模型打造可在地端部署的 AI 應用</p>
+    <div class="meta">
+      <div><span>作者</span>葉信溢</div>
+      <div><span>角色</span>系統開發與部署工程師</div>
+      <div><span>期間</span>[2025.10 – 2026.10]</div>
+    </div>
+    <div class="tags">
+      <span class="tag strong">地端部署</span>
+      <span class="tag">Python</span>
+      <span class="tag">LangChain</span>
+      <span class="tag">LLM</span>
+      <span class="tag">RAG</span>
+      <span class="tag">AI Agent</span>
+      <span class="tag">MCP</span>
+      <span class="tag">ComfyUI</span>
+      <span class="tag">語音辨識／合成</span>
+    </div>
+  </header>
+
+  <!-- ===================== 問題與系統 ===================== -->
+  <section class="two">
+    <div class="box">
+      <h2>要解決的問題</h2>
+      <p>合作單位的文件格式多元、結構複雜，人員查找規定費時，也容易漏看相關條文。</p>
+    </div>
+    <div class="box">
+      <h2>我做的系統</h2>
+      <p>以開源模型開發 4 項 AI 應用：資料庫管理、RAG 問答、影像生成與影音處理，全部部署在地端。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 地端部署重點 ===================== -->
+  <section class="onprem">
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div class="label">ON-PREMISES</div>
+      <h2>全部地端部署，資料留在單位內部</h2>
+    </div>
+    <div class="three">
+      <div class="item"><h3>開源模型</h3><p>LLM、語音與影像生成皆採用開源模型，不依賴外部雲端 API。</p></div>
+      <div class="item"><h3>資料不外流</h3><p>系統與文件都在單位自己的伺服器上運作，內部資料不需上傳到外部服務。</p></div>
+      <div class="item"><h3>自行建置與部署</h3><p>從環境建置、模組串接到上線，皆在地端完成。</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 架構圖：三層＋離線／線上兩條路徑 ===================== -->
+  <section style="gap:24px">
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <h2>RAG 問答系統架構</h2>
+      <p class="lead">整體分成三層，全部部署在單位內部的伺服器。</p>
+    </div>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-head"><b>介面層</b><span>兩者共用同一套帳號與權限機制</span></div>
+        <div class="lgrid g2">
+          <div class="lbox"><b>管理員介面</b>維護文件</div>
+          <div class="lbox"><b>問答介面</b>所有人都可以提問</div>
+        </div>
+      </div>
+      <div class="down" aria-hidden="true">⌄</div>
+      <div class="layer core">
+        <div class="layer-head"><b>資料邏輯層（共用）</b><span>兩個介面都透過它存取資料，確保行為一致</span></div>
+        <div class="lgrid g4">
+          <div class="lbox"><b>切塊</b>語意完整的片段</div>
+          <div class="lbox"><b>轉向量</b>文件與問題</div>
+          <div class="lbox"><b>讀寫資料庫</b>片段與來源資訊</div>
+          <div class="lbox"><b>流程編排</b>檢索與生成</div>
+        </div>
+      </div>
+      <div class="down" aria-hidden="true">⌄</div>
+      <div class="layer base">
+        <div class="layer-head"><b>模型與資料層 <span class="badge">地端運作</span></b><span>跑在單位內部，文件內容不會傳到外部服務</span></div>
+        <div class="lgrid g2">
+          <div class="lbox"><b>向量資料庫</b></div>
+          <div class="lbox"><b>本地語言模型</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paths">
+      <div class="path">
+        <h3>離線：建立知識庫</h3>
+        <p class="sub">把文件整理成可以檢索的片段</p>
+        <div class="pstep"><span class="n">1</span><span>整理並分類要匯入的文件</span></div>
+        <div class="down" aria-hidden="true">⌄</div>
+        <div class="pstep"><span class="n">2</span><span>匯入時，把文字切成語意完整的片段</span></div>
+        <div class="down" aria-hidden="true">⌄</div>
+        <div class="pstep"><span class="n">3</span><span>每個片段轉成向量存進資料庫，同時記下來源文件、段落與對應的原始檔</span></div>
+        <p class="sub">原始檔本身不進資料庫，只記錄路徑，供日後下載查證。</p>
+      </div>
+      <div class="path">
+        <h3>線上：回答問題</h3>
+        <p class="sub">兩段式檢索，再交給語言模型回答</p>
+        <div class="pstep"><span class="n">1</span><span>將問題轉換成可比對的格式</span></div>
+        <div class="down" aria-hidden="true">⌄</div>
+        <div class="pstep"><span class="n">2</span><span>從知識庫中快速找出可能相關的內容</span></div>
+        <div class="down" aria-hidden="true">⌄</div>
+        <div class="pstep"><span class="n">3</span><span>再進一步篩選出最相關的片段</span></div>
+        <div class="down" aria-hidden="true">⌄</div>
+        <div class="pstep"><span class="n">4</span><span>根據這些內容生成回答，並標示資料來源</span></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="box why"><h3>為什麼用兩段式檢索</h3><p>先用較快的方式廣泛搜尋，再用較精準的方式篩選，同時兼顧速度與準確度。</p></div>
+      <div class="box why"><h3>不會自行編造答案</h3><p>回答只根據檢索到的片段生成。資料庫裡沒有的內容，系統會直接說不知道。</p></div>
+    </div>
+
+    <div class="modules">
+      <b>延伸整合模組</b>
+      <span class="chip">語音辨識 ASR</span>
+      <span class="chip">語音合成 TTS</span>
+      <span class="chip">ComfyUI 影像生成</span>
+      <span class="note">全部部署於地端伺服器</span>
+    </div>
+  </section>
+
+  <!-- ===================== AI 應用一覽 ===================== -->
+  <!-- 截圖放法：把圖片放進 images 資料夾，檔名跟下面 src="images/..." 一樣就會自動顯示 -->
+  <section style="gap:24px">
+    <h2>AI 應用一覽</h2>
+
+    <!-- 應用 01 -->
+    <article class="app">
+      <div class="app-text">
+        <div class="app-no">應用 01</div>
+        <h3>資料庫管理介面</h3>
+        <p>管理員可以新增、刪除資料，維護系統使用的內部資料。</p>
+        <ul>
+          <li>[功能一，瀏覽與搜尋資料]</li>
+          <li>[功能二，新增與更新資料]</li>
+          <li>[功能三，刪除資料]</li>
+	  <li>[功能四，檔案管理]</li>
+        </ul>
+        <div class="small-tags"><span>文件匯入</span><span>語意切塊</span><span>向量化</span><span>權限控管</span></div>
+      </div>
+      <div class="app-pics">
+        <figure>
+          <div class="shot"><span class="ph">資料庫管理介面截圖</span><img src="images/01-database.png" alt="資料庫管理介面" onerror="this.remove()"></div>
+          <figcaption>文件管理頁：管理員可上傳、更新與刪除文件，並依分類管理。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 應用 02 -->
+    <article class="app">
+      <div class="app-text">
+        <div class="app-no">應用 02</div>
+        <h3>RAG 問答介面</h3>
+        <p>使用者可以用自然語言查詢內部資料，系統找出相關內容並附上出處。</p>
+        <ul>
+          <li>[功能一，例如：自然語言提問]</li>
+          <li>[功能二，例如：回答附上出處]</li>
+        </ul>
+        <div class="small-tags"><span>向量檢索</span><span>重排序</span><span>本地 LLM</span><span>來源引用</span></div>
+      </div>
+      <div class="app-pics">
+        <figure>
+          <div class="shot"><span class="ph">RAG 問答介面截圖</span><img src="images/02-rag.png" alt="RAG 問答介面" onerror="this.remove()"></div>
+          <figcaption>問答畫面：回答下方列出引用的文件，可直接下載查證。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 應用 03：7 個功能頁。功能頁 1～5 是一組「操作頁面＋生成結果」，功能頁 6、7 各一張圖。不需要的功能頁，整段 <div class="pair-group">...</div> 刪掉 -->
+    <article class="app stack">
+      <div class="app-text">
+        <div class="app-no">應用 03</div>
+        <h3>影像生成介面</h3>
+        <p>整合多種開源影像模型，使用者可選用預設提示詞快速套用效果，也能自行輸入描述，完成影像生成、影像編輯、換裝與圖片問答，全程在本地運作，共有 7 個功能頁面：功能頁 1～5 左邊是操作頁面、右邊是生成結果</p>
+        <div class="small-tags"><span>ComfyUI</span></div>
+      </div>
+      <div class="app-pics pair-list">
+        <!-- 功能頁 1 -->
+        <div class="pair-group">
+          <h4>功能頁 1：文生圖（Text-to-Image）</h4>
+          <p>輸入文字描述，產生對應風格的圖片</p>
+          <div class="pair">
+            <figure>
+              <div class="shot"><span class="ph">操作頁面截圖</span><img src="images/03-image-1-ui.png" alt="功能頁 1 操作頁面" onerror="this.remove()"></div>
+              <figcaption>操作頁面</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><span class="ph">生成結果圖</span><img src="images/03-image-1-result.png" alt="功能頁 1 生成結果" onerror="this.remove()"></div>
+              <figcaption>生成結果</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- 功能頁 2 -->
+        <div class="pair-group">
+          <h4>功能頁 2：文字引導圖片編輯（Text-guided Image Editing）</h4>
+          <p>上傳圖片後，從內建的預設提示詞中選擇想要的效果，例如轉為 3D、水彩風格、公仔，不需要自己撰寫提示詞也能快速完成編輯。</p>
+          <div class="pair">
+            <figure>
+              <div class="shot"><span class="ph">操作頁面截圖</span><img src="images/03-image-2-ui.png" alt="功能頁 2 操作頁面" onerror="this.remove()"></div>
+              <figcaption>操作頁面</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><span class="ph">生成結果圖</span><img src="images/03-image-2-result.png" alt="功能頁 2 生成結果" onerror="this.remove()"></div>
+              <figcaption>生成結果</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- 功能頁 3 -->
+        <div class="pair-group">
+          <h4>功能頁 3：文生圖（Text-to-Image）</h4>
+          <p>輸入文字描述，自由指定畫面內容、風格與細節，產生全新的圖片。</p>
+          <div class="pair">
+            <figure>
+              <div class="shot"><span class="ph">操作頁面截圖</span><img src="images/03-image-3-ui.png" alt="功能頁 3 操作頁面" onerror="this.remove()"></div>
+              <figcaption>操作頁面</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><span class="ph">生成結果圖</span><img src="images/03-image-3-result.png" alt="功能頁 3 生成結果" onerror="this.remove()"></div>
+              <figcaption>生成結果</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- 功能頁 4 -->
+        <div class="pair-group">
+          <h4>功能頁 4：影像融合（Image Fusion）</h4>
+          <p>上傳兩張圖片，結合兩者的元素，例如將 A 圖的人物放進 B 圖的場景，產生一張新的圖片。</p>
+          <div class="pair">
+            <figure>
+              <div class="shot"><span class="ph">操作頁面截圖</span><img src="images/03-image-4-ui.png" alt="功能頁 4 操作頁面" onerror="this.remove()"></div>
+              <figcaption>操作頁面</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><span class="ph">生成結果圖</span><img src="images/03-image-4-result.png" alt="功能頁 4 生成結果" onerror="this.remove()"></div>
+              <figcaption>生成結果</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- 功能頁 5 -->
+        <div class="pair-group">
+          <h4>功能頁 5：虛擬試穿（Virtual Try-on）</h4>
+          <p>上傳一張人物照片和一張服裝圖片，自動將服裝穿到人物身上，保留人物的姿勢與外觀。</p>
+          <div class="pair">
+            <figure>
+              <div class="shot"><span class="ph">操作頁面截圖</span><img src="images/03-image-5-ui.png" alt="功能頁 5 操作頁面" onerror="this.remove()"></div>
+              <figcaption>操作頁面</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><span class="ph">生成結果圖</span><img src="images/03-image-5-result.png" alt="功能頁 5 生成結果" onerror="this.remove()"></div>
+              <figcaption>生成結果</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- 功能頁 6：一張圖 -->
+        <div class="pair-group">
+          <h4>功能頁 6：視覺問答（Visual Question Answering, VQA）</h4>
+          <p>上傳圖片並以文字提問，由本地部署的視覺語言模型理解圖片內容並回答，圖片不需上傳到外部服務。</p>
+          <figure>
+            <div class="shot"><span class="ph">功能頁 6 截圖</span><img src="images/03-image-6.png" alt="影像生成功能頁 6" onerror="this.remove()"></div>
+          </figure>
+        </div>
+        <!-- 功能頁 7：一張圖 -->
+        <div class="pair-group">
+          <h4>功能頁 7：帳號與檔案管理（Account & File Management）</h4>
+          <p>管理使用者帳號與權限，並集中保存生成的圖片，方便瀏覽、下載與刪除。</p>
+          <figure>
+            <div class="shot"><span class="ph">功能頁 7 截圖</span><img src="images/03-image-7.png" alt="影像生成功能頁 7" onerror="this.remove()"></div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 應用 04：功能頁不到 6 個就刪掉多的 <figure>...</figure>，超過就複製一段 -->
+    <article class="app stack">
+      <div class="app-text">
+        <div class="app-no">應用 04</div>
+        <h3>影音處理介面</h3>
+        <p>整合語音辨識、語音合成與翻譯等技術，提供 6 個影音處理功能，從字幕、配音到剪輯一站完成。</p>
+        <ul>
+          <li><b>語音轉字幕</b>：辨識影片或音檔中的語音，自動產生字幕。</li>
+          <li><b>文字轉語音</b>：輸入文字，產生自然流暢的語音朗讀。</li>
+          <li><b>多國語言翻譯</b>：將文字或字幕翻譯成其他語言。</li>
+          <li><b>影音合併</b>：將影片、音訊等素材合併輸出成一個檔案。</li>
+          <li><b>影音分離</b>：將影片中的畫面與聲音分開，各自輸出。</li>
+          <li><b>影音剪輯</b>：裁切、擷取影片或音訊中需要的片段。</li>
+        </ul>
+        <div class="small-tags"><span>語音辨識 ASR</span><span>語音合成 TTS</span><span>[技術]</span></div>
+      </div>
+      <div class="app-pics grid2">
+        <figure>
+          <div class="shot"><span class="ph">語音轉字幕 截圖</span><img src="images/04-media-1.png" alt="語音轉字幕" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">語音轉字幕</b>　辨識影片或音檔中的語音，自動產生字幕。</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><span class="ph">文字轉語音 截圖</span><img src="images/04-media-2.png" alt="文字轉語音" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">文字轉語音</b>　輸入文字，產生自然流暢的語音朗讀。</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><span class="ph">多國語言翻譯 截圖</span><img src="images/04-media-3.png" alt="多國語言翻譯" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">多國語言翻譯</b>　將文字或字幕翻譯成其他語言。</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><span class="ph">影音合併 截圖</span><img src="images/04-media-4.png" alt="影音合併" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">影音合併</b>　將影片、音訊等素材合併輸出成一個檔案。</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><span class="ph">影音分離 截圖</span><img src="images/04-media-5.png" alt="影音分離" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">影音分離</b>　將影片中的畫面與聲音分開，各自輸出。</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><span class="ph">影音剪輯 截圖</span><img src="images/04-media-6.png" alt="影音剪輯" onerror="this.remove()"></div>
+          <figcaption><b style="color: var(--ink)">影音剪輯</b>　裁切、擷取影片或音訊中需要的片段。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <p class="footnote">＊截圖中的合作單位資料、文件內容與帳號資訊已遮蔽。</p>
+  </section>
+
+  <!-- ===================== 我負責的部分 ===================== -->
+  <section>
+    <h2>我負責的部分</h2>
+    <div class="three">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>文件切分策略</h3>
+        <p>資料格式多元且結構複雜。我依文件結構與語意切分，讓每個片段保有完整的資訊關聯，避免模型參考到不完整的內容而答錯。</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>模組串接與部署</h3>
+        <p>串接 LLM、檢索、語音與影像生成等模組，部署在地端伺服器，並排除延遲與相容性問題，讓系統穩定運作。</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>測試與驗證</h3>
+        <p>依文件內容自行設計測試題，逐題檢查回答是否正確對應相關條文並附上出處，再依結果調整切分方式。</p>
+      </div>
+    </div>
+    <p class="closing">此外，擔任計畫的教育訓練助教，將開發經驗轉成教學內容，指導合作單位人員操作各類 AI 工具。</p>
+  </section>
+
+
+</main>
+</body>
+</html>
